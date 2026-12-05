@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101a25"><meta name="description" content="一个轻松又烧脑的颜色分类小游戏。逐层倒入、同色归瓶。"><title>果色实验室 · 倒水杯</title><style>
+:root{color-scheme:dark;--bg:#0d1721;--ink:#eef8f5;--sub:#a6b9bd;--mint:#9df3cf;--edge:#35535b;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 50% -10%,#28474b 0%,#162831 34%,var(--bg) 78%)}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #fff6ba;outline-offset:4px}.shell{width:min(760px,100%);margin:0 auto;padding:clamp(14px,4vw,36px)}.mast,.brand,.benchhead,.controls,footer{display:flex;align-items:center}.mast,.benchhead,footer{justify-content:space-between}.mast{margin-bottom:clamp(13px,3vw,24px);gap:16px}.brand{gap:12px}.stamp,.icon{display:grid;place-items:center;border:1px solid #426a6a;background:#1b383c;color:var(--mint)}.stamp{width:46px;height:46px;border-radius:15px}.stamp svg{width:28px}.icon{width:44px;height:44px;border-radius:50%;font-size:1.25rem;font-weight:700}.eyebrow{font-size:.75rem;font-weight:740;letter-spacing:.19em;color:var(--mint)}h1,h2,p{margin:0}h1{margin-top:3px;font-size:clamp(1.25rem,4vw,1.76rem);letter-spacing:.04em}.bench{border:1px solid var(--edge);border-radius:26px;background:#172933;box-shadow:0 18px 55px #06101377;overflow:hidden}.benchhead{padding:clamp(16px,4vw,26px) clamp(16px,4vw,29px) 12px}.sec-label{letter-spacing:.13em}h2{font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.2;margin-top:7px}#level-name{font-size:.92rem;color:var(--sub);margin-top:6px}.counter{min-width:77px;border-radius:16px;background:#233d44;border:1px solid #416269;padding:8px 11px;text-align:center}.counter strong{font-size:1.55rem;color:var(--mint);font-variant-numeric:tabular-nums}.counter span{font-size:.88rem;margin-left:4px;color:#c3d4d4}.rail{display:flex;flex-wrap:wrap;gap:6px;padding:0 clamp(16px,4vw,29px) 13px}.rail button{min-width:34px;min-height:35px;border-radius:9px;border:1px solid #36545a;background:#1d353e;color:#d3e6e3;font-size:.9rem}.rail button.current{background:#a1edcf;border-color:#a1edcf;color:#122f2c;font-weight:800}.playfield{border-block:1px solid #36525b;background:radial-gradient(ellipse at top,#27434c 0%,#142731 73%);padding:22px 10px 12px;min-height:240px;display:grid;align-content:center}.board{--w:clamp(44px,12vw,66px);--h:clamp(104px,25vw,150px);display:flex;flex-wrap:wrap;justify-content:center;gap:16px clamp(8px,2.5vw,21px);max-width:530px;margin:0 auto;padding:8px 0 0;width:100%}.tube{position:relative;width:var(--w);height:calc(var(--h) + 30px);border:0;background:transparent;padding:0;isolation:isolate;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;transition:transform .18s}.tube:hover{transform:translateY(-3px)}.tube.selected{transform:translateY(-9px)}.glass,.rim,.well{position:absolute}.glass{left:8%;right:8%;top:10px;height:calc(var(--h) - 10px);border:2px solid #9fcbccaa;border-top:0;border-radius:9px 9px 23px 23px;background:linear-gradient(93deg,#bceeee22 0%,#6cabaf0b 24%,#11242c55 58%,#94bdc21d 100%);box-shadow:inset -3px 0 6px #b8f6f322,0 8px 14px #06182088}.well{inset:2px 3px 3px;display:flex;flex-direction:column-reverse;overflow:hidden;border-radius:6px 6px 19px 19px}.rim{top:5px;left:2%;right:2%;height:11px;border:2px solid #bce1de;border-radius:9px;background:#1d333c;box-shadow:0 2px 6px #0c1c24}.shine{position:absolute;top:18%;bottom:23%;left:11%;width:4px;border-radius:5px;background:#f2fffc5e;z-index:2;pointer-events:none}.liq{position:relative;height:25%;flex:0 0 25%;background:linear-gradient(96deg,var(--hi),var(--liquid) 40%,var(--lo));border-top:1px solid #fff4;box-shadow:inset 0 -2px 0 #00172b27;display:grid;place-items:center;color:#14223bbf;font-size:clamp(.63rem,2.2vw,.78rem);font-weight:900}.liq:last-child{border-radius:48% 48% 1px 1px / 18% 18% 0 0;box-shadow:inset 0 4px 0 #fff4,inset 0 -2px 0 #00172b27}.tube.selected .glass,.tube.hintFrom .glass{border-color:#b2ffdb;box-shadow:0 0 17px #9dffb680,inset 0 0 6px #9dffb633}.tube.hintTo .glass{border-color:#ffe790;box-shadow:0 0 16px #ffe79077}.tube.done .rim{border-color:#94dfc1}.tube.out .glass{animation:tilt .33s ease-out}.tube.in .liq:last-child{animation:arrival .35s ease-out}.tube.bad{animation:shake .25s}.tube small{position:absolute;top:calc(var(--h) + 7px);color:#aec3c8;font-size:.8rem;font-weight:700}.done small{color:var(--mint)}.status{line-height:1.45;margin:10px auto 0;text-align:center;font-size:.92rem;min-height:2.8em;display:grid;align-items:center;color:#d6e6e4}.controls{gap:8px;padding:13px clamp(12px,4vw,26px) 16px}.controls button,.dialog-buttons button{flex:1;min-height:45px;border:1px solid #42676d;background:#213b44;border-radius:12px;font-weight:700;font-size:.92rem}.controls button:last-child{color:#e9ffc0}.controls button span{margin-right:5px;font-size:1.12em}.controls button:disabled,.rail button:disabled{opacity:.43;cursor:default}.controls button:not(:disabled):hover,.icon:hover{background:#315059}footer{font-size:.8rem;color:var(--sub);gap:6px;margin-top:14px}.dialog-inner{padding:24px}dialog{color:var(--ink);background:#203742;border:1px solid #678984;border-radius:22px;width:min(420px,calc(100% - 32px));padding:0}dialog::backdrop{background:#06151bd9}.dialog-inner p{margin:12px 0 20px;line-height:1.7;color:#c9dcdd}.dialog-buttons{display:flex;gap:9px}.dialog-buttons button:last-child{background:var(--mint);color:#132d2d}.dialog-buttons button[hidden]{display:none}@keyframes tilt{45%{transform:rotate(10deg) translateY(-6px)}}@keyframes arrival{45%{filter:brightness(1.35)}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@media(max-width:440px){.playfield{padding-top:13px}.board{gap:11px 9px;max-width:320px}.rail{gap:5px}.rail button{min-width:33px}.tube{height:calc(var(--h) + 28px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.level-menu{margin:0 clamp(16px,4vw,29px) 13px}.level-menu summary{border:1px solid #36545a;background:#1d353e;padding:9px 11px;border-radius:9px;color:#d3e6e3;cursor:pointer}.level-menu summary span{margin-left:5px}.level-menu summary small{float:right;color:var(--sub);line-height:1.55}.level-menu .rail{padding:10px 1px 1px;column-gap:18px;row-gap:12px}.rail-group h3{margin:0 0 5px;font-size:.75rem;font-weight:600;color:var(--sub)}.rail-group>div{display:flex;gap:5px;flex-wrap:wrap}.rail-group button{min-width:37px;min-height:38px;padding:2px 4px}
+.board.dense{--w:clamp(44px,10vw,59px);--h:clamp(100px,25vw,130px);gap:12px 12px;max-width:485px}
+@media(max-width:530px){.board.dense{max-width:343px;gap:9px 9px}}
+@media(max-width:355px){.board.dense{gap:8px 6px;max-width:250px}}
+</style></head>
+<body>
+<main class="shell">
+<header class="mast"><div class="brand"><div class="stamp" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M11 5h10M13 5v9L7 24a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-10V5M10 20h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg></div><div><div class="eyebrow">FRUIT FLOW LAB</div><h1>果色实验室</h1></div></div><button class="icon" id="help" type="button" aria-label="玩法说明">?</button></header>
+<section class="bench" aria-labelledby="level-title">
+<div class="benchhead"><div><div class="eyebrow sec-label">颜色分类小游戏</div><h2 id="level-title">第 1 关</h2><p id="level-name">莓果入门</p></div><div class="counter"><strong id="moves">0</strong><span>步</span></div></div>
+<details id="level-menu" class="level-menu"><summary id="picker"><span>选关</span><small id="cleared">0 / 30 已通关</small></summary><div class="rail" id="rail" aria-label="关卡选择"></div></details>
+<div class="playfield"><div id="board" class="board" aria-label="瓶子"></div><div id="status" class="status" role="status" aria-live="polite">先点要倒出的瓶子，再点接收瓶。</div></div>
+<div class="controls"><button type="button" id="undo"><span aria-hidden="true">↶</span>撤销</button><button type="button" id="reset"><span aria-hidden="true">⟲</span>重置</button><button type="button" id="hint"><span aria-hidden="true">✧</span>提示</button></div>
+</section>
+<footer><span>逐层倒入 · 同色归瓶</span><span>无广告 · 进度存本机</span></footer>
+</main>
+<dialog id="dialog"><div class="dialog-inner"><div class="eyebrow" id="d-kicker"></div><h2 id="d-title"></h2><p id="d-body"></p><div class="dialog-buttons"><button id="d-alt" type="button">关闭</button><button id="d-main" type="button">开始</button></div></div></dialog>
+<script>
+globalThis.Fruit={cap:4,
+key(b){return b.map(t=>t.map(x=>x.toString(36)).join('')).sort().join('/')},
+won(b){return b.every(t=>!t.length||(t.length===4&&t.every(x=>x===t[0])))},
+amount(b,i,j){if(i===j||!b[i]?.length||!b[j]||b[j].length>=4)return 0;const a=b[i],d=b[j],x=a.at(-1);if(d.length&&d.at(-1)!==x)return 0;let n=1;while(a[a.length-1-n]===x)n++;return Math.min(n,4-d.length)},
+move(b,i,j){const n=this.amount(b,i,j);if(!n)return null;const a=b.map(t=>t.slice());a[j].push(...a[i].splice(-n));return a},
+solve(b,limit=45000){const seen=new Set(),path=[];let count=0;const dfs=(a)=>{if(this.won(a))return true;if(++count>limit||path.length>100)return false;const key=this.key(a);if(seen.has(key))return false;seen.add(key);const cand=[];for(let i=0;i<a.length;i++){const s=a[i];if(!s.length||(s.length===4&&s.every(v=>v===s[0])))continue;let empty=false;for(let j=0;j<a.length;j++){const d=a[j],n=this.amount(a,i,j);if(!n)continue;if(!d.length){if(empty||n===s.length)continue;empty=true}cand.push([i,j,(d.length?8:0)+(d.length+n===4?4:0)+(s.length===n?2:0)+n])}}cand.sort((x,y)=>y[2]-x[2]);for(const [i,j] of cand){path.push([i,j]);if(dfs(this.move(a,i,j)))return true;path.pop();if(count>limit)return false}return false};return dfs(b)?path:null}
+};
+
+// Generated by tools/generate-levels.cjs. Arrays are bottom to top.
+Object.assign(Fruit,{levels:[
+[[0,0,1],[1,1],[1,0,0],[]],
+[[0,1,0,0],[0,1,1,1],[],[]],
+[[1,0,1,1],[0,1,0,0],[],[]],
+[[1,0,2,0],[2,2,2,1],[0,0,1,1],[],[]],
+[[2,1,2,2],[2,1,0,0],[0,0,1,1],[],[]],
+[[1,0,0,0],[2,1,2,1],[0,2,1,2],[],[]],
+[[1,1,3,1],[3,0,1,2],[0,0,2,2],[0,3,2,3],[],[]],
+[[1,0,2,1],[0,1,2,0],[1,3,3,3],[2,2,3,0],[],[]],
+[[2,0,2,2],[3,0,3,1],[0,2,1,1],[0,3,1,3],[],[]],
+[[0,2,1,1],[2,2,3,4],[4,0,0,1],[3,3,4,1],[2,4,0,3],[],[]],
+[[4,2,4,1],[2,2,1,1],[3,0,3,4],[0,3,3,1],[4,0,2,0],[],[]],
+[[4,0,4,2],[1,4,1,0],[2,1,3,2],[3,1,0,4],[0,2,3,3],[],[]],
+[[2,5,2,0],[1,3,5,4],[5,1,0,4],[5,1,1,0],[3,2,2,3],[0,3,4,4],[],[]],
+[[5,5,0,1],[3,4,2,4],[0,3,1,1],[2,0,1,2],[4,2,4,3],[0,3,5,5],[],[]],
+[[0,3,5,2],[3,5,4,1],[5,0,3,5],[2,4,1,0],[2,3,0,4],[2,4,1,1],[],[]],
+[[3,4,4,5],[6,2,2,6],[4,5,0,1],[1,1,1,3],[0,4,6,0],[5,0,2,6],[3,2,5,3],[],[]],
+[[5,6,2,0],[0,5,2,1],[3,6,6,1],[6,5,1,3],[5,2,4,0],[1,0,3,4],[2,3,4,4],[],[]],
+[[5,1,0,3],[6,2,0,1],[0,2,4,1],[4,5,5,3],[0,6,3,6],[2,6,4,4],[2,5,1,3],[],[]],
+[[5,0,7,6],[6,7,0,4],[2,2,1,1],[4,5,5,2],[0,3,2,6],[7,5,1,4],[4,3,0,6],[3,7,1,3],[],[]],
+[[4,0,1,5],[3,6,1,4],[2,7,2,3],[7,5,7,1],[5,2,4,3],[6,6,7,1],[0,0,3,6],[0,2,5,4],[],[]],
+[[2,6,0,3],[2,6,1,4],[5,2,6,3],[4,1,5,0],[0,4,1,0],[2,6,7,3],[7,5,5,7],[1,7,4,3],[],[]],
+[[6,2,2,8],[5,6,1,3],[2,1,5,0],[1,4,3,1],[3,7,2,6],[7,8,0,4],[4,0,7,8],[5,5,4,8],[0,7,6,3],[],[]],
+[[5,8,6,1],[0,0,4,3],[2,7,3,0],[6,1,7,4],[5,3,5,8],[7,0,2,2],[7,5,8,6],[1,6,2,4],[8,1,4,3],[],[]],
+[[6,3,2,4],[2,3,7,6],[0,1,3,4],[6,5,5,8],[7,6,4,5],[8,5,1,7],[1,2,3,8],[1,0,4,7],[0,0,2,8],[],[]],
+[[9,4,9,0],[5,6,4,5],[0,4,2,6],[8,8,7,0],[5,2,3,1],[1,5,8,6],[2,6,7,7],[3,0,7,3],[9,8,9,2],[3,1,1,4],[],[]],
+[[3,6,4,8],[0,3,8,3],[1,2,7,2],[4,9,0,9],[5,1,8,9],[7,2,9,3],[6,1,6,6],[8,4,0,2],[1,7,7,5],[0,4,5,5],[],[]],
+[[10,4,4,6],[9,8,5,3],[8,7,5,3],[6,6,1,9],[0,4,3,2],[7,10,2,9],[1,10,8,10],[7,1,5,0],[2,6,7,1],[4,5,3,0],[0,2,8,9],[],[]],
+[[7,5,1,10],[6,2,6,2],[9,9,9,0],[4,2,3,10],[1,8,5,3],[8,3,10,4],[3,10,1,4],[7,4,2,7],[5,9,8,6],[5,7,0,0],[0,1,8,6],[],[]],
+[[2,2,6,3],[6,7,1,9],[5,4,0,3],[11,8,9,11],[10,6,9,4],[8,11,8,0],[5,7,3,10],[10,0,0,9],[5,2,4,10],[7,2,6,7],[4,11,8,1],[3,5,1,1],[],[]],
+[[3,3,1,8],[5,10,4,8],[3,5,10,8],[7,6,2,4],[9,2,8,7],[1,0,9,5],[2,0,10,6],[1,3,0,11],[11,6,1,2],[4,4,11,7],[9,10,7,9],[0,11,6,5],[],[]]
+],solutions:[
+[[1,0],[0,1],[2,0],[1,2]],
+[[1,2],[0,1],[2,0],[0,2],[1,0]],
+[[0,2],[1,0],[2,1],[0,2],[1,0],[2,1]],
+[[2,3],[0,2],[1,3],[0,1],[2,0],[0,2],[3,0]],
+[[0,3],[2,0],[1,2],[0,4],[4,1],[1,4],[3,0],[0,1]],
+[[0,3],[1,0],[2,1],[0,2],[2,0],[1,2],[0,1],[1,0],[2,1],[3,2]],
+[[2,4],[1,4],[0,1],[3,0],[3,4],[0,3],[1,0],[2,1],[1,2],[3,1],[2,3]],
+[[2,4],[0,2],[0,5],[1,0],[5,1],[3,0],[3,4],[1,3],[2,1],[0,2],[1,0],[2,1]],
+[[0,4],[2,5],[4,2],[1,5],[3,1],[3,5],[1,3],[0,1],[2,0],[2,1],[1,2],[3,1],[2,3]],
+[[0,5],[2,5],[3,5],[1,3],[4,1],[2,4],[4,2],[3,4],[1,3],[1,0],[0,1],[2,0],[4,2],[1,4]],
+[[1,5],[0,5],[2,0],[3,5],[2,3],[4,2],[1,4],[4,1],[2,4],[3,2],[4,3],[0,4],[1,0],[0,1],[4,0]],
+[[4,5],[0,4],[2,4],[3,0],[1,3],[5,2],[2,5],[2,1],[4,2],[3,4],[1,3],[0,1],[4,0],[0,4],[1,0],[3,1],[5,3]],
+[[5,6],[1,6],[2,6],[0,2],[4,5],[0,4],[0,1],[4,0],[4,5],[5,4],[2,5],[3,5],[3,2],[1,3],[4,1],[1,4],[2,1],[3,2]],
+[[2,6],[0,6],[4,2],[1,4],[3,1],[3,6],[3,0],[1,3],[4,1],[3,4],[4,3],[1,4],[1,2],[2,1],[0,2],[5,0],[1,5],[5,1],[2,5]],
+[[5,6],[1,6],[4,1],[1,5],[3,4],[3,6],[2,1],[5,7],[7,3],[3,7],[3,5],[0,5],[0,1],[0,2],[4,0],[2,4],[0,2],[2,0],[1,2],[4,1],[5,4]],
+[[0,7],[0,8],[3,0],[2,3],[4,2],[1,4],[6,0],[7,6],[1,7],[4,1],[8,4],[5,1],[7,5],[5,7],[2,5],[6,2],[7,6],[6,7],[0,6],[2,0],[4,2],[5,4],[0,5]],
+[[6,7],[3,6],[1,3],[5,7],[5,6],[0,5],[0,1],[4,5],[4,7],[1,4],[4,8],[4,1],[5,4],[3,5],[1,3],[4,1],[2,5],[2,0],[6,2],[8,6],[0,4],[3,0],[4,3]],
+[[5,7],[4,5],[0,4],[4,8],[5,4],[3,8],[6,8],[1,6],[0,1],[6,0],[3,6],[7,3],[0,7],[6,0],[2,7],[2,3],[5,2],[6,2],[2,5],[1,2],[5,1],[1,5],[4,1],[2,4]],
+[[2,8],[3,2],[3,9],[1,3],[5,3],[8,5],[5,8],[9,5],[0,9],[4,9],[2,4],[4,2],[6,9],[1,6],[1,0],[9,1],[7,4],[7,8],[0,7],[6,0],[4,6],[0,4],[5,0],[7,5],[6,7],[3,6]],
+[[0,8],[3,0],[0,9],[5,9],[3,5],[8,3],[3,8],[5,3],[6,5],[4,6],[1,4],[1,9],[5,1],[1,5],[6,1],[6,0],[2,1],[0,6],[4,0],[4,2],[7,0],[4,7],[7,8],[2,7],[3,2],[2,3],[7,2],[6,7]],
+[[0,8],[3,0],[2,8],[5,8],[6,5],[3,6],[7,8],[1,7],[3,1],[7,3],[5,7],[5,2],[6,9],[7,6],[1,7],[2,1],[5,2],[1,5],[1,2],[2,1],[9,2],[0,9],[5,0],[0,5],[1,0],[4,9],[4,7],[3,4],[4,3],[9,4]],
+[[0,9],[6,9],[7,9],[5,7],[2,5],[0,10],[4,0],[10,4],[4,10],[4,6],[1,4],[3,1],[4,3],[3,4],[7,3],[7,2],[8,4],[0,8],[2,7],[1,2],[8,1],[1,0],[7,1],[6,8],[5,6],[9,5],[5,9],[8,5],[6,8],[3,6],[2,3],[10,2]],
+[[5,9],[2,5],[1,2],[3,1],[1,10],[5,1],[5,3],[7,10],[9,7],[7,9],[6,7],[4,6],[2,5],[3,2],[0,3],[0,7],[6,0],[6,4],[2,6],[9,2],[8,5],[8,10],[3,8],[7,3],[8,7],[0,8],[4,0],[5,4],[4,5],[0,4]],
+[[0,9],[2,9],[3,10],[4,3],[9,4],[4,9],[1,4],[5,1],[6,10],[2,6],[2,5],[8,10],[0,8],[6,0],[8,6],[8,2],[0,8],[0,4],[3,0],[4,3],[1,4],[8,1],[1,8],[6,1],[7,4],[7,9],[2,7],[7,2],[6,7],[5,7],[0,5],[5,0],[10,5]],
+[[6,10],[2,6],[5,6],[8,2],[6,11],[2,6],[9,2],[4,9],[7,4],[10,7],[7,10],[0,7],[0,8],[2,0],[2,7],[0,2],[8,0],[8,5],[0,8],[7,0],[3,0],[3,10],[5,3],[4,7],[6,4],[4,6],[4,5],[1,5],[1,2],[11,1],[1,11],[5,1],[9,5],[7,9]],
+[[6,10],[1,11],[5,11],[4,5],[1,4],[11,1],[4,11],[0,11],[4,6],[9,4],[8,4],[0,9],[10,0],[5,10],[2,5],[2,8],[5,2],[8,5],[8,6],[3,10],[0,8],[1,0],[1,3],[2,1],[6,2],[8,6],[7,1],[3,7],[7,8],[9,7],[9,3],[3,8],[10,3],[3,10],[7,3],[11,7]],
+[[1,11],[2,11],[1,2],[1,12],[3,1],[8,3],[5,1],[4,5],[10,1],[12,10],[11,4],[4,11],[2,12],[2,8],[10,2],[5,10],[6,5],[2,6],[6,2],[5,6],[8,5],[0,8],[0,4],[6,0],[3,6],[8,3],[10,8],[7,10],[12,7],[7,12],[6,7],[7,6],[5,7],[9,10],[9,11],[12,9],[9,12],[4,9],[10,4]],
+[[9,11],[2,11],[7,9],[1,7],[8,1],[1,12],[7,1],[5,7],[0,5],[6,7],[0,6],[10,12],[8,10],[2,8],[8,2],[8,0],[1,8],[12,1],[7,12],[7,9],[9,7],[9,0],[0,9],[7,0],[5,7],[3,7],[4,3],[3,5],[8,3],[3,8],[12,3],[4,9],[10,4],[6,10],[7,6],[6,7],[5,6],[4,5],[10,4],[11,10]],
+[[11,12],[10,12],[3,13],[7,3],[5,7],[5,10],[13,5],[7,13],[6,7],[2,6],[2,13],[8,7],[2,8],[2,11],[3,2],[10,3],[5,10],[3,5],[10,3],[8,10],[4,10],[1,4],[4,2],[1,12],[9,1],[4,9],[7,4],[1,7],[9,1],[8,9],[8,11],[11,8],[6,11],[7,6],[0,11],[0,1],[9,0],[6,9],[8,6]],
+[[0,12],[1,12],[3,1],[8,3],[0,8],[2,12],[1,13],[1,2],[5,1],[10,5],[4,10],[4,12],[3,4],[11,1],[3,11],[10,3],[2,10],[1,2],[2,1],[9,3],[7,9],[0,2],[4,0],[5,4],[5,7],[8,5],[11,8],[9,11],[9,13],[8,9],[11,8],[6,9],[10,6],[7,11],[2,7],[7,2],[5,7],[6,10],[10,5],[4,10],[5,6],[6,5],[11,6],[6,11],[0,6]]
+]});
+
+'use strict';
+const F=Fruit,$=id=>document.getElementById(id);
+const flavors=[
+['莓红','●','#ff6f8a','#ff9bad','#dc4169'],
+['蓝莓','✦','#54bff6','#8be1ff','#2881cc'],
+['金柚','◆','#ffc661','#ffe493','#ed9435'],
+['青柠','▲','#a6ea64','#d4ff9b','#67ad3b'],
+['葡萄','★','#bb96fb','#dfc9ff','#845cdc'],
+['橘子','✚','#ff9b62','#ffbf95','#e06c3c'],
+['薄荷','≈','#53dbba','#96f5db','#26aa96'],
+['桑葚','◇','#f68ad4','#ffd1f0','#be4ea1'],
+['樱桃','♥','#ea5352','#ff8981','#a41933'],
+['黑加仑','✿','#878be8','#b6b9ff','#5256a8'],
+['椰奶','■','#f0f4e7','#ffffff','#b2c4aa'],
+['焦糖','☰','#c18c62','#edbd90','#875b45']];
+const tiers=['入门','进阶','熟练','高手','大师'];
+const key='fruit-flow-lab-campaign-v2';
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+let level=Number.isInteger(saved.level)&&F.levels[saved.level]?saved.level:0;
+let best=Array.isArray(saved.best)?saved.best.slice(0,F.levels.length):[];
+const clone=b=>b.map(t=>t.slice());
+const tally=b=>b.flat().sort((a,b)=>a-b).join(',');
+const layout=b=>b.map(t=>t.join(',')).join('/');
+const hintCache=F.levels.map((b,l)=>{
+ const route=new Map();
+ for(const pair of F.solutions[l]){route.set(layout(b),pair);b=F.move(b,...pair)}
+ return route;
+});
+const valid=(b,l)=>{if(!Array.isArray(b)||b.length!==F.levels[l].length||b.some(t=>!Array.isArray(t)||t.length>4||t.some(x=>!Number.isInteger(x)||!flavors[x])))return false;return tally(b)===tally(F.levels[l])};
+let board=valid(saved.board,level)?clone(saved.board):clone(F.levels[level]);
+let history=Array.isArray(saved.history)&&saved.history.length<=500&&saved.history.every(b=>valid(b,level))?saved.history:[];
+let selected=-1,highlight=null,last=null,bad=-1,message='';
+const save=()=>{try{localStorage.setItem(key,JSON.stringify({level,board,best,history}))}catch{}};
+const say=s=>{message=s;$('status').textContent=s};
+function render(focus){
+ const startBoard=F.levels[level],tier=Math.floor(level/6);
+ $('level-title').textContent='第 '+(level+1)+' / '+F.levels.length+' 关';
+ $('level-name').textContent=tiers[tier]+' · '+new Set(startBoard.flat()).size+' 色 · '+startBoard.length+' 瓶';
+ $('moves').textContent=history.length;
+ $('cleared').textContent=best.filter(Boolean).length+' / '+F.levels.length+' 已通关';
+ $('board').classList.toggle('dense',board.length>=11);
+ syncRail();
+ $('board').replaceChildren(...board.map((t,i)=>{
+ const el=document.createElement('button'),done=t.length===4&&t.every(c=>c===t[0]);el.type='button';el.className='tube';
+ if(i===selected)el.classList.add('selected');if(highlight?.[0]===i)el.classList.add('hintFrom');if(highlight?.[1]===i)el.classList.add('hintTo');if(last?.[0]===i)el.classList.add('out');if(last?.[1]===i)el.classList.add('in');if(done)el.classList.add('done');if(i===bad)el.classList.add('bad');
+ el.setAttribute('aria-label',`${i+1}号瓶，${t.length?'从底到顶：'+t.map(x=>flavors[x][0]).join('、'):'空瓶'}${done?'，已归色':''}`);el.setAttribute('aria-pressed',String(i===selected));
+ const glass=document.createElement('div');glass.className='glass';glass.setAttribute('aria-hidden','true');const well=document.createElement('div');well.className='well';for(const f of t){const l=document.createElement('span'),[,mark,color,hi,lo]=flavors[f];l.className='liq';l.textContent=mark;l.style.setProperty('--liquid',color);l.style.setProperty('--hi',hi);l.style.setProperty('--lo',lo);well.append(l)}const shine=document.createElement('div');shine.className='shine';glass.append(well,shine);
+ const rim=document.createElement('span');rim.className='rim';rim.setAttribute('aria-hidden','true');const n=document.createElement('small');n.textContent=done?'✓':i+1;n.setAttribute('aria-hidden','true');el.append(glass,rim,n);el.onclick=e=>tap(i,e.detail===0);return el;
+ }));
+ $('undo').disabled=!history.length;$('hint').disabled=F.won(board);$('status').textContent=message||(F.won(board)?'已通关！可以试试下一关。':'先点要倒出的瓶子，再点接收瓶。');
+ if(focus!==undefined)$('board').children[focus]?.focus();
+}
+function initRail(){
+ $('rail').replaceChildren(...tiers.map((label,g)=>{
+  const group=document.createElement('section'), title=document.createElement('h3'), row=document.createElement('div');
+  title.textContent=label+' · '+(g*6+1)+'–'+(g*6+6);group.className='rail-group';
+  for(let j=0;j<6;j++){
+   const i=g*6+j,b=document.createElement('button');
+   b.type='button';b.dataset.level=i;
+   b.onclick=()=>{if(i!==level)start(i);$('level-menu').open=false;$('picker').focus()};
+   row.append(b);
+  }
+  group.append(title,row);return group;
+ }));
+}
+function syncRail(){
+ for(const el of $('rail').querySelectorAll('button')){
+  const i=Number(el.dataset.level);el.textContent=best[i]?'✓ '+(i+1):i+1;
+  el.setAttribute('aria-label','第 '+(i+1)+' 关'+(best[i]?'，已通关':''));
+  el.classList.toggle('current',i===level);
+  if(i===level)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+ }
+}
+function dialog(k,t,b,main,fn,alt='关闭',altFn=null){$('d-kicker').textContent=k;$('d-title').textContent=t;$('d-body').textContent=b;$('d-main').textContent=main;$('d-alt').textContent=alt;$('d-alt').hidden=!alt;$('d-main').onclick=()=>{$('dialog').close();fn?.()};$('d-alt').onclick=()=>{$('dialog').close();altFn?.()};$('dialog').showModal()}
+function start(i){level=i;board=clone(F.levels[i]);history=[];selected=bad=-1;last=highlight=null;message='';save();render()}
+function victory(){const n=history.length;if(!best[level]||n<best[level])best[level]=n;save();dialog('SORT COMPLETE','归色成功！',`这关用了 ${n} 步，本机最佳 ${best[level]} 步。`,level+1<F.levels.length?'下一关':'选关',()=>{if(level+1<F.levels.length)start(level+1);else{$('level-menu').open=true;$('picker').focus()}},'留在本关')}
+function tap(i,kbd){
+ if(F.won(board))return;last=null;bad=-1;
+ if(selected===i){selected=-1;highlight=null;say('已取消选择。');render(kbd?i:undefined);return}
+ if(selected<0){highlight=null;if(!board[i].length){say('这是空瓶。先选一个有颜色的瓶子。');return}selected=i;say(`已选 ${i+1} 号瓶。点空瓶或顶层同色的瓶子。`);render(kbd?i:undefined);return}
+ const source=selected,next=F.move(board,source,i);
+ if(!next){bad=i;highlight=null;say(board[i].length===4?'这个瓶子已经满了。': '颜色不同，不能倒入。');render(kbd?i:undefined);return}
+ history.push(board);board=next;selected=-1;highlight=null;last=[source,i];say(`已倒入 ${i+1} 号瓶。`);save();render(kbd?i:undefined);if(F.won(board))victory();
+}
+$('undo').onclick=()=>{if(!history.length)return;board=history.pop();selected=bad=-1;highlight=last=null;say('已撤销一步。');save();render()};
+$('reset').onclick=()=>{if(history.length)dialog('RESTART','重置本关？','当前布置会回到起点，已记录的最佳步数保留。','重置本关',()=>start(level),'继续玩');else start(level)};
+$('hint').onclick=()=>{selected=bad=-1;last=null;highlight=hintCache[level].get(layout(board))??F.solve(board)?.[0]??null;say(highlight?`提示：把 ${highlight[0]+1} 号瓶倒入 ${highlight[1]+1} 号瓶。`:'这个局面暂时找不到解。试试撤销几步或重置。');render()};
+$('help').onclick=()=>dialog('HOW TO PLAY','怎么倒？','先选倒出的瓶子，再选接收瓶。空瓶可以接任意颜色；非空瓶只能接顶层同色的液体。顶部连续同色的液体会尽量一起倒，直到接收瓶满。每个非空瓶都装满同一种颜色，就通关。','知道了',null,'');
+initRail();
+render();
+</script>
+</body></html>
